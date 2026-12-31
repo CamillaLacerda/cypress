@@ -1,6 +1,6 @@
 # Testes com Cypress: ServeRest
 
-[![Testes Cypress](https://github.com/CamillaLacerda/cypress/actions/workflows/testes.yml/badge.svg)](https://github.com/CamillaLacerda/cypress/actions/workflows/testes.yml)
+[![Testes Cypress](https://github.com/CamillaLacerda/serverest-cypress-tests/actions/workflows/testes.yml/badge.svg)](https://github.com/CamillaLacerda/serverest-cypress-tests/actions/workflows/testes.yml)
 
 Testes de tela e de API da [ServeRest](https://serverest.dev), uma loja virtual feita para praticar testes, com Cypress e JavaScript.
 
@@ -18,7 +18,7 @@ A mesma aplicação é testada em outros projetos: [API com RestAssured](https:/
 | API: produtos | 3 | 3 | Cadastrar, consultar e excluir; permissões |
 | **Total** | **22** | **22** | |
 
-Resultado da [execução na `main` em 31/12/2026](https://github.com/CamillaLacerda/cypress/actions/runs/53027475130).
+Resultado da [execução na `main` em 31/12/2026](https://github.com/CamillaLacerda/serverest-cypress-tests/actions/runs/53027475130).
 
 O teste de exclusão confere a tela e depois confirma na API que o produto não existe mais:
 
