@@ -1,0 +1,59 @@
+name: Testes Cypress
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      # O programa do Cypress fica fora do node_modules e é grande: vale guardar.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/Cypress
+          key: cypress-${{ hashFiles('package-lock.json') }}
+
+      # O front só é compilado de novo quando o script que define a versão muda.
+      - uses: actions/cache@v6
+        with:
+          path: ambiente/front/build
+          key: front-${{ hashFiles('ambiente/subir.sh') }}
+
+      - name: Instalar as dependências
+        run: |
+          npm ci
+          npx cypress install
+
+      # A loja inteira roda dentro do pipeline: os testes não dependem do
+      # servidor público nem dos dados de outras pessoas.
+      - name: Iniciar a loja
+        run: |
+          npm run loja > ambiente.log 2>&1 &
+          timeout 600 bash -c 'until curl -sf http://localhost:3000/usuarios > /dev/null && curl -sf http://localhost:8080 > /dev/null; do sleep 2; done' \
+            || { cat ambiente.log; exit 1; }
+
+      - name: Executar os testes
+        run: npm test
+
+      # O Cypress tira uma captura da tela de cada teste que falha.
+      - name: Guardar as capturas das falhas
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: capturas
+          path: resultado/capturas
+          if-no-files-found: ignore
