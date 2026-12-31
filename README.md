@@ -1,23 +1,34 @@
 # Testes com Cypress: ServeRest
 
-[![Testes Cypress](https://github.com/CamillaLacerda/cypress/actions/workflows/testes.yml/badge.svg)](https://github.com/CamillaLacerda/cypress/actions/workflows/testes.yml)
+[![Testes Cypress](https://github.com/CamillaLacerda/serverest-cypress-tests/actions/workflows/testes.yml/badge.svg)](https://github.com/CamillaLacerda/serverest-cypress-tests/actions/workflows/testes.yml)
 
 Testes de tela e de API da [ServeRest](https://serverest.dev), uma loja virtual feita para praticar testes, com Cypress e JavaScript.
 
 A mesma aplicação é testada em outros projetos: [API com RestAssured](https://github.com/CamillaLacerda/serverest-api-tests), [Web com Selenium e Cucumber](https://github.com/CamillaLacerda/serverest-web-tests) e [performance com JMeter](https://github.com/CamillaLacerda/serverest-performance-tests).
 
-## O que é testado
+## Resultados
 
-| Grupo | Testes | Exemplos |
-|---|---|---|
-| Tela: login | 5 | Cliente, administrador, senha errada, campos vazios |
-| Tela: cadastro | 4 | Cliente, administrador, e-mail repetido |
-| Tela: produtos | 4 | Cadastrar, excluir, pesquisar, nome repetido |
-| Tela: lista de compras | 4 | Adicionar, mudar a quantidade, limpar |
-| API: login | 2 | Token com dados corretos, senha errada |
-| API: produtos | 3 | Cadastrar, consultar e excluir; permissões |
+| Grupo | Testes | Passaram | Exemplos |
+|---|---|---|---|
+| Tela: login | 5 | 5 | Cliente, administrador, senha errada, campos vazios |
+| Tela: cadastro | 4 | 4 | Cliente, administrador, e-mail repetido |
+| Tela: produtos | 4 | 4 | Cadastrar, excluir, pesquisar, nome repetido |
+| Tela: lista de compras | 4 | 4 | Adicionar, mudar a quantidade, limpar |
+| API: login | 2 | 2 | Token com dados corretos, senha errada |
+| API: produtos | 3 | 3 | Cadastrar, consultar e excluir; permissões |
+| **Total** | **22** | **22** | |
 
-Há mais um teste, que reproduz um [defeito encontrado na loja](docs/defeitos.md). Ele aparece como pendente na execução normal.
+Resultado da [execução na `main` em 31/12/2026](https://github.com/CamillaLacerda/serverest-cypress-tests/actions/runs/53027475130).
+
+O teste de exclusão confere a tela e depois confirma na API que o produto não existe mais:
+
+![Cypress executando o teste Administrador exclui um produto, com todas as verificações aprovadas](docs/imagens/teste-exclusao-de-produto.png)
+
+### Defeito encontrado
+
+Na lista de compras, clicar em "-" com 1 unidade não tira o produto. O [registro do defeito](docs/defeitos.md) traz os passos e a causa provável. O teste que o reproduz aparece como pendente na execução normal e fica fora da conta acima. Quando é executado, falha assim:
+
+![Cypress mostrando a falha: o aviso de carrinho vazio não aparece e o produto continua com 1 unidade](docs/imagens/defeito-lista-de-compras.png)
 
 ## Tecnologias
 
